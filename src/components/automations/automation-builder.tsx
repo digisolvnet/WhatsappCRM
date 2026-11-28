@@ -33,6 +33,9 @@ import {
   ArrowUp,
   MousePointerClick,
   List,
+  ZoomIn,
+  ZoomOut,
+  RotateCcw,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -639,6 +642,10 @@ export function AutomationBuilder({ initial }: { initial: BuilderInitial }) {
   const [state, setState] = useState<BuilderInitial>(initial)
   const [saving, setSaving] = useState(false)
   const [expandedId, setExpandedId] = useState<string | null>(null)
+  const [zoom, setZoom] = useState(1)
+  const [pan, setPan] = useState({ x: 0, y: 0 })
+  const [isPanning, setIsPanning] = useState(false)
+  const [panStart, setPanStart] = useState({ x: 0, y: 0 })
 
   function patchTop<K extends keyof BuilderInitial>(key: K, value: BuilderInitial[K]) {
     setState((s) => ({ ...s, [key]: value }))
@@ -757,9 +764,32 @@ export function AutomationBuilder({ initial }: { initial: BuilderInitial }) {
       </header>
 
       {/* Canvas */}
-      <div className="relative flex-1 overflow-y-auto">
-        <div className="absolute inset-0 bg-[radial-gradient(circle,var(--border)_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none" />
-        <div className="relative mx-auto flex max-w-2xl flex-col items-center gap-0 px-4 py-10">
+      <div
+        className={`relative flex-1 overflow-hidden ${isPanning ? "cursor-grabbing" : "cursor-grab"}`}
+        onMouseDown={(e) => {
+          if (e.target === e.currentTarget || (e.target as HTMLElement).dataset?.canvasBg === "true") {
+            setIsPanning(true)
+            setPanStart({ x: e.clientX - pan.x, y: e.clientY - pan.y })
+          }
+        }}
+        onMouseMove={(e) => {
+          if (!isPanning) return
+          setPan({ x: e.clientX - panStart.x, y: e.clientY - panStart.y })
+        }}
+        onMouseUp={() => setIsPanning(false)}
+        onMouseLeave={() => setIsPanning(false)}
+      >
+        <div
+          data-canvas-bg="true"
+          className="absolute inset-0 bg-[radial-gradient(circle,var(--border)_1px,transparent_1px)] [background-size:20px_20px]"
+        />
+        <div
+          className="relative mx-auto flex max-w-2xl flex-col items-center gap-0 px-4 py-10 transition-transform duration-75"
+          style={{
+            transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+            transformOrigin: "top center",
+          }}
+        >
           <ResourcesProvider>
             <TriggerCard
               type={state.trigger_type}
@@ -780,6 +810,40 @@ export function AutomationBuilder({ initial }: { initial: BuilderInitial }) {
               moveStepAt={moveStepAt}
             />
           </ResourcesProvider>
+        </div>
+
+        {/* Floating Zoom & Pan Controls */}
+        <div className="fixed bottom-5 right-5 z-40 flex items-center gap-1 rounded-xl border border-border bg-card/95 p-1.5 shadow-lg backdrop-blur">
+          <button
+            type="button"
+            onClick={() => setZoom((z) => Math.max(0.5, Number((z - 0.1).toFixed(1))))}
+            title="Zoom Out"
+            className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+          >
+            <ZoomOut className="h-4 w-4" />
+          </button>
+          <span className="min-w-[44px] text-center text-xs font-semibold text-foreground">
+            {Math.round(zoom * 100)}%
+          </span>
+          <button
+            type="button"
+            onClick={() => setZoom((z) => Math.min(1.6, Number((z + 0.1).toFixed(1))))}
+            title="Zoom In"
+            className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+          >
+            <ZoomIn className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setZoom(1)
+              setPan({ x: 0, y: 0 })
+            }}
+            title="Reset Zoom & Pan"
+            className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors border-l border-border ml-0.5 pl-2"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+          </button>
         </div>
       </div>
     </div>
