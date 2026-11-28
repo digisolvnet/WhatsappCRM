@@ -28,7 +28,25 @@ export const metadata: Metadata = {
 
 export default function MarketingHomePage() {
   return (
-    <div className="light flex min-h-screen flex-col bg-white text-slate-900 antialiased selection:bg-emerald-500/20 selection:text-emerald-700" style={{ colorScheme: "light" }}>
+    <div
+      className="light flex min-h-screen flex-col bg-white text-slate-900 antialiased selection:bg-[#00e676]/25 selection:text-emerald-900"
+      style={
+        {
+          colorScheme: "light",
+          "--background": "#ffffff",
+          "--foreground": "#0f172a",
+          "--card": "#ffffff",
+          "--card-foreground": "#0f172a",
+          "--popover": "#ffffff",
+          "--popover-foreground": "#0f172a",
+          "--muted": "#f0fdf4",
+          "--muted-foreground": "#475569",
+          "--border": "#d1fae5",
+          "--primary": "#00d26a",
+          "--primary-foreground": "#ffffff",
+        } as React.CSSProperties
+      }
+    >
       <MarketingNavbar />
       <main className="flex-1">
         <HeroSection />
