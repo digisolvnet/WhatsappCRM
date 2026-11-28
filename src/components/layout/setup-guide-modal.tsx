@@ -155,10 +155,10 @@ export function SetupGuideModal({ forceOpen, onClose }: SetupGuideModalProps) {
               <div className="rounded-xl border border-blue-500/20 bg-blue-500/10 p-4">
                 <h3 className="font-semibold text-blue-300 flex items-center gap-2 text-sm">
                   <Smartphone className="h-4 w-4" />
-                  क्या-क्या चाहिए और कहाँ से मिलेगा? (Required Credentials)
+                  Required Credentials &amp; Where to Get Them
                 </h3>
                 <p className="mt-1 text-xs text-blue-200/80">
-                  WhatsApp Cloud API का इस्तेमाल करने के लिए आपको Meta (Facebook) Developers से 3 चीज़ें चाहिए होंगी:
+                  To use the official WhatsApp Cloud API, you need 3 credentials from Meta (Facebook) Developers:
                 </p>
               </div>
 
@@ -170,10 +170,10 @@ export function SetupGuideModal({ forceOpen, onClose }: SetupGuideModalProps) {
                         Step 1.1
                       </span>
                       <h4 className="font-semibold text-foreground mt-1">
-                        Meta Developer Account बनाएं या लॉगिन करें
+                        Create or Sign In to a Meta Developer Account
                       </h4>
                       <p className="text-xs text-muted-foreground">
-                        Meta Developers Portal पर जाकर अपना अकाउंट लॉगिन करें और एक नया App बनाएं (Type: Other → Business → Add WhatsApp).
+                        Sign in to the Meta Developers Portal and create a new App (Type: Other → Business → Add WhatsApp).
                       </p>
                     </div>
                     <a
@@ -192,25 +192,25 @@ export function SetupGuideModal({ forceOpen, onClose }: SetupGuideModalProps) {
                     Step 1.2
                   </span>
                   <h4 className="font-semibold text-foreground">
-                    Meta App से ये 3 चीज़ें Copy करें:
+                    Copy These 3 Credentials from Your Meta App:
                   </h4>
                   <ul className="space-y-2 text-xs">
                     <li className="flex items-start gap-2">
                       <span className="font-semibold text-foreground shrink-0">1. Phone Number ID:</span>
                       <span className="text-muted-foreground">
-                        Meta App Dashboard में WhatsApp → <b>API Setup</b> में आपका Phone Number ID दिखेगा।
+                        Found in Meta App Dashboard under WhatsApp → <b>API Setup</b>.
                       </span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="font-semibold text-foreground shrink-0">2. WABA ID:</span>
                       <span className="text-muted-foreground">
-                        API Setup पेज पर ही WhatsApp Business Account ID दिखेगा।
+                        Your WhatsApp Business Account ID is displayed right next to the Phone Number ID on the API Setup page.
                       </span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="font-semibold text-foreground shrink-0">3. Permanent Access Token:</span>
                       <span className="text-muted-foreground">
-                        Temporary token 24 घंटे में expire हो जाता है। Permanent token के लिए Meta Business Suite में <b>System User</b> बनाएं और उसे <code>whatsapp_business_messaging</code> की permission देकर Token generate करें।
+                        Temporary tokens expire in 24 hours. For a permanent token, create a <b>System User</b> in Meta Business Suite, assign <code>whatsapp_business_messaging</code> permissions, and generate a token.
                       </span>
                     </li>
                   </ul>
@@ -233,17 +233,17 @@ export function SetupGuideModal({ forceOpen, onClose }: SetupGuideModalProps) {
               <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-4">
                 <h3 className="font-semibold text-emerald-300 flex items-center gap-2 text-sm">
                   <Webhook className="h-4 w-4" />
-                  Meta Dashboard में Webhook सेट करें (Receive Incoming Messages)
+                  Configure Webhook in Meta Dashboard (Receive Incoming Messages)
                 </h3>
                 <p className="mt-1 text-xs text-emerald-200/80">
-                  जब भी ग्राहक WhatsApp पर मैसेज भेजेगा, Meta इस Webhook URL पर डाटा भेजेगा।
+                  Whenever a customer sends a WhatsApp message, Meta delivers it to your CRM via this Webhook URL.
                 </p>
               </div>
 
               <div className="space-y-3">
                 <div className="rounded-xl border border-border bg-card p-4 space-y-2">
                   <label className="text-xs font-semibold text-foreground">
-                    1. Callback URL (Meta Webhook में पेस्ट करें):
+                    1. Callback URL (Paste in Meta Webhook Configuration):
                   </label>
                   <div className="flex items-center gap-2">
                     <input
@@ -265,7 +265,7 @@ export function SetupGuideModal({ forceOpen, onClose }: SetupGuideModalProps) {
 
                 <div className="rounded-xl border border-border bg-card p-4 space-y-2">
                   <label className="text-xs font-semibold text-foreground">
-                    2. Verify Token (Meta Webhook में पेस्ट करें):
+                    2. Verify Token (Paste in Meta Webhook Configuration):
                   </label>
                   <div className="flex items-center gap-2">
                     <input
@@ -286,12 +286,12 @@ export function SetupGuideModal({ forceOpen, onClose }: SetupGuideModalProps) {
                 </div>
 
                 <div className="rounded-xl border border-border/80 bg-muted/20 p-3 text-xs space-y-1.5">
-                  <p className="font-semibold text-foreground">Meta Dashboard में ये स्टेप्स करें:</p>
+                  <p className="font-semibold text-foreground">Follow these steps in Meta Dashboard:</p>
                   <ol className="list-decimal list-inside space-y-1 text-muted-foreground">
-                    <li>Meta App में जाएँ → WhatsApp → <b>Configuration</b> खोलें।</li>
-                    <li>Webhook सेक्शन में <b>Edit</b> पर क्लिक करें।</li>
-                    <li>ऊपर दिया गया <b>Callback URL</b> और <b>Verify Token</b> पेस्ट करें और <b>Verify and Save</b> दबाएँ।</li>
-                    <li>Webhook Fields में जाकर <b>messages</b> फील्ड को <b>Subscribe</b> करें।</li>
+                    <li>Open your Meta App → WhatsApp → <b>Configuration</b>.</li>
+                    <li>Click <b>Edit</b> in the Webhook section.</li>
+                    <li>Paste the <b>Callback URL</b> and <b>Verify Token</b> above, then click <b>Verify and Save</b>.</li>
+                    <li>Under Webhook Fields, click <b>Subscribe</b> for the <b>messages</b> field.</li>
                   </ol>
                 </div>
               </div>
@@ -304,10 +304,10 @@ export function SetupGuideModal({ forceOpen, onClose }: SetupGuideModalProps) {
               <div className="rounded-xl border border-purple-500/20 bg-purple-500/10 p-4">
                 <h3 className="font-semibold text-purple-300 flex items-center gap-2 text-sm">
                   <Settings className="h-4 w-4" />
-                  CRM Settings में Meta Credentials सेव करें
+                  Save Meta Credentials in CRM Settings
                 </h3>
                 <p className="mt-1 text-xs text-purple-200/80">
-                  Meta से लिए गए Credentials को अपने CRM Settings में सेव करके कनेक्शन टेस्ट करें।
+                  Save the credentials copied from Meta into your CRM Settings and test the connection.
                 </p>
               </div>
 
@@ -318,9 +318,9 @@ export function SetupGuideModal({ forceOpen, onClose }: SetupGuideModalProps) {
                       1
                     </span>
                     <div>
-                      <p className="font-semibold text-foreground">WhatsApp Settings खोलें</p>
+                      <p className="font-semibold text-foreground">Open WhatsApp Settings</p>
                       <p className="text-muted-foreground mt-0.5">
-                        नीचे दिए गए बटन पर क्लिक करके सीधे Settings → WhatsApp टैब पर जाएँ।
+                        Click the button below to go directly to Settings → WhatsApp.
                       </p>
                     </div>
                   </li>
@@ -329,9 +329,9 @@ export function SetupGuideModal({ forceOpen, onClose }: SetupGuideModalProps) {
                       2
                     </span>
                     <div>
-                      <p className="font-semibold text-foreground">Credentials पेस्ट करें</p>
+                      <p className="font-semibold text-foreground">Paste Your Credentials</p>
                       <p className="text-muted-foreground mt-0.5">
-                        Phone Number ID, WhatsApp Business Account ID और Permanent Access Token को पेस्ट करें।
+                        Enter your Phone Number ID, WhatsApp Business Account ID, and Permanent Access Token.
                       </p>
                     </div>
                   </li>
@@ -340,9 +340,9 @@ export function SetupGuideModal({ forceOpen, onClose }: SetupGuideModalProps) {
                       3
                     </span>
                     <div>
-                      <p className="font-semibold text-foreground">Test Connection & Save</p>
+                      <p className="font-semibold text-foreground">Test Connection &amp; Save</p>
                       <p className="text-muted-foreground mt-0.5">
-                        <b>Test Connection</b> पर क्लिक करें। हरा टिक आते ही <b>Save Changes</b> दबाएँ।
+                        Click <b>Test Connection</b>. Once verified, click <b>Save Changes</b>.
                       </p>
                     </div>
                   </li>
@@ -370,10 +370,10 @@ export function SetupGuideModal({ forceOpen, onClose }: SetupGuideModalProps) {
               <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-4">
                 <h3 className="font-semibold text-emerald-300 flex items-center gap-2 text-sm">
                   <Send className="h-4 w-4" />
-                  सब सेट हो गया! अब पहला मैसेज भेजें (Start Messaging)
+                  All Set! Start Messaging Your Customers
                 </h3>
                 <p className="mt-1 text-xs text-emerald-200/80">
-                  आपका WhatsApp CRM तैयार है। नए कस्टमर को मैसेज भेजने के लिए Meta Approved Template की आवश्यकता होती है।
+                  Your WhatsApp CRM is ready. To initiate new conversations with customers, use a Meta-approved template.
                 </p>
               </div>
 
@@ -381,20 +381,20 @@ export function SetupGuideModal({ forceOpen, onClose }: SetupGuideModalProps) {
                 <div className="rounded-xl border border-border bg-card p-4 space-y-2">
                   <h4 className="font-semibold text-foreground flex items-center gap-2">
                     <Layers className="h-4 w-4 text-emerald-400" />
-                    Templates Sync करें
+                    Sync Message Templates
                   </h4>
                   <p className="text-muted-foreground">
-                    Meta WhatsApp Manager में बने approved templates को CRM में लाने के लिए Settings → Templates में जाकर <b>Sync Templates</b> बटन दबाएँ।
+                    Go to Settings → Templates and click <b>Sync Templates</b> to import your approved templates from Meta WhatsApp Manager.
                   </p>
                 </div>
 
                 <div className="rounded-xl border border-border bg-card p-4 space-y-2">
                   <h4 className="font-semibold text-foreground flex items-center gap-2">
                     <Smartphone className="h-4 w-4 text-emerald-400" />
-                    Contacts Add करें और मैसेज भेजें
+                    Add Contacts &amp; Send Messages
                   </h4>
                   <p className="text-muted-foreground">
-                    Contacts सेक्शन में जाकर नया नंबर जोड़ें (+91 के साथ) या CSV फाइल इंपोर्ट करें। फिर Inbox में जाकर सीधे चैट करें।
+                    Add contacts with country code (e.g. +91) or import a CSV in Contacts, then start chatting from the Inbox.
                   </p>
                 </div>
               </div>
@@ -404,7 +404,7 @@ export function SetupGuideModal({ forceOpen, onClose }: SetupGuideModalProps) {
                   🎉 Ready to Grow Your Business!
                 </p>
                 <p className="text-[11px] text-muted-foreground">
-                  किसी भी समय इस गाइड को दोबारा खोलने के लिए ऊपर हेडर में दिए गए <b>Setup Guide</b> बटन पर क्लिक करें।
+                  You can reopen this guide anytime by clicking the <b>Setup Guide</b> button in the top header.
                 </p>
               </div>
             </div>
