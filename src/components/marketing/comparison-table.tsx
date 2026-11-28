@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import { Check, X, Sparkles, HelpCircle } from "lucide-react";
 import { FEATURE_COMPARISON_CATEGORIES } from "@/lib/plans/config";
 
@@ -58,7 +59,7 @@ export function ComparisonTable() {
             {/* Categories */}
             <tbody>
               {FEATURE_COMPARISON_CATEGORIES.map((cat, cIdx) => (
-                <tr key={cIdx} className="contents">
+                <Fragment key={cIdx}>
                   {/* Category Header */}
                   <tr className="bg-muted/50 border-b border-border">
                     <td
@@ -96,7 +97,7 @@ export function ComparisonTable() {
                       </td>
                     </tr>
                   ))}
-                </tr>
+                </Fragment>
               ))}
             </tbody>
           </table>
