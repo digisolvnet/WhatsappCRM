@@ -1,6 +1,6 @@
 "use client"
 
-import { Suspense, useMemo } from "react"
+import { Suspense, useMemo, useState } from "react"
 import { useSearchParams } from "next/navigation"
 
 import {
@@ -8,6 +8,7 @@ import {
   type BuilderInitial,
   type BuilderStep,
 } from "@/components/automations/automation-builder"
+import { AiWorkflowGenerator } from "@/components/automations/ai-workflow-generator"
 import { AUTOMATION_TEMPLATES, type TemplateSlug } from "@/lib/automations/templates"
 import type { AutomationStepType, AutomationTriggerType } from "@/types"
 
@@ -57,7 +58,33 @@ function NewAutomationPageInner() {
     }
   }, [template])
 
-  return <AutomationBuilder initial={initial} />
+  const [aiInitial, setAiInitial] = useState<BuilderInitial | null>(null)
+  const [builderKey, setBuilderKey] = useState(0)
+
+  return (
+    <div className="space-y-6">
+      <AiWorkflowGenerator
+        target="automation"
+        onGenerated={(tpl) => {
+          const steps: BuilderStep[] = (tpl.steps || []).map((s: any) => ({
+            cid: uid(),
+            step_type: s.type as AutomationStepType,
+            step_config: (s.config || {}) as Record<string, unknown>,
+          }))
+          setAiInitial({
+            name: tpl.name || "AI Generated Automation",
+            description: tpl.description || "",
+            trigger_type: (tpl.trigger_type || "new_message_received") as AutomationTriggerType,
+            trigger_config: (tpl.trigger_config || {}) as Record<string, unknown>,
+            is_active: false,
+            steps,
+          })
+          setBuilderKey((k) => k + 1)
+        }}
+      />
+      <AutomationBuilder key={builderKey} initial={aiInitial ?? initial} />
+    </div>
+  )
 }
 
 interface SeedRow {
