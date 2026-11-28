@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { MarketingNavbar } from "@/components/marketing/navbar";
 import { HeroSection } from "@/components/marketing/hero-section";
+import { WatiShowcaseSection } from "@/components/marketing/wati-showcase-section";
 import { FeaturesSection } from "@/components/marketing/features-section";
 import { UseCasesSection } from "@/components/marketing/use-cases-section";
 import { WorkflowSection } from "@/components/marketing/workflow-section";
+import { IntegrationsSection } from "@/components/marketing/integrations-section";
 import { PricingSection } from "@/components/marketing/pricing-section";
 import { ComparisonTable } from "@/components/marketing/comparison-table";
 import { FaqSection } from "@/components/marketing/faq-section";
@@ -30,9 +32,11 @@ export default function MarketingHomePage() {
       <MarketingNavbar />
       <main className="flex-1">
         <HeroSection />
+        <WatiShowcaseSection />
         <FeaturesSection />
         <UseCasesSection />
         <WorkflowSection />
+        <IntegrationsSection />
         <PricingSection />
         <ComparisonTable />
         <FaqSection />
