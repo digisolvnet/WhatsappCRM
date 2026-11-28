@@ -24,6 +24,7 @@ import { useTranslations } from "next-intl"
 import type { Automation } from "@/types"
 import { Button } from "@/components/ui/button"
 import { GatedButton } from "@/components/ui/gated-button"
+import { AiWorkflowGenerator } from "@/components/automations/ai-workflow-generator"
 import { Switch } from "@/components/ui/switch"
 import {
   DropdownMenu,
@@ -177,6 +178,8 @@ export default function AutomationsPage() {
           {t("create")}
         </GatedButton>
       </div>
+
+      <AiWorkflowGenerator target="automation" />
 
       {showTemplates && (
         <section>

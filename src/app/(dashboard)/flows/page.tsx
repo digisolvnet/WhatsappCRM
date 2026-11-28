@@ -22,6 +22,7 @@ import { useTranslations } from "next-intl";
 import { useCan } from "@/hooks/use-can";
 import { Button } from "@/components/ui/button";
 import { GatedButton } from "@/components/ui/gated-button";
+import { AiWorkflowGenerator } from "@/components/automations/ai-workflow-generator";
 import {
   Dialog,
   DialogContent,
@@ -222,6 +223,8 @@ export default function FlowsPage() {
           {t("newFlow")}
         </GatedButton>
       </header>
+
+      <AiWorkflowGenerator target="flow" />
 
       {flows.length === 0 ? (
         <EmptyState
