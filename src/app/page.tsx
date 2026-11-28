@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function MarketingHomePage() {
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground antialiased selection:bg-emerald-500/20 selection:text-emerald-500">
+    <div className="light flex min-h-screen flex-col bg-white text-slate-900 antialiased selection:bg-emerald-500/20 selection:text-emerald-700" style={{ colorScheme: "light" }}>
       <MarketingNavbar />
       <main className="flex-1">
         <HeroSection />
