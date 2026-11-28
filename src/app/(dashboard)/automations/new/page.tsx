@@ -62,26 +62,28 @@ function NewAutomationPageInner() {
   const [builderKey, setBuilderKey] = useState(0)
 
   return (
-    <div className="space-y-6">
-      <AiWorkflowGenerator
-        target="automation"
-        onGenerated={(tpl) => {
-          const steps: BuilderStep[] = (tpl.steps || []).map((s: any) => ({
-            cid: uid(),
-            step_type: s.type as AutomationStepType,
-            step_config: (s.config || {}) as Record<string, unknown>,
-          }))
-          setAiInitial({
-            name: tpl.name || "AI Generated Automation",
-            description: tpl.description || "",
-            trigger_type: (tpl.trigger_type || "new_message_received") as AutomationTriggerType,
-            trigger_config: (tpl.trigger_config || {}) as Record<string, unknown>,
-            is_active: false,
-            steps,
-          })
-          setBuilderKey((k) => k + 1)
-        }}
-      />
+    <div className="space-y-4">
+      <div className="relative z-50 rounded-xl bg-background/95 backdrop-blur">
+        <AiWorkflowGenerator
+          target="automation"
+          onGenerated={(tpl) => {
+            const steps: BuilderStep[] = (tpl.steps || []).map((s: any) => ({
+              cid: uid(),
+              step_type: s.type as AutomationStepType,
+              step_config: (s.config || {}) as Record<string, unknown>,
+            }))
+            setAiInitial({
+              name: tpl.name || "AI Generated Automation",
+              description: tpl.description || "",
+              trigger_type: (tpl.trigger_type || "new_message_received") as AutomationTriggerType,
+              trigger_config: (tpl.trigger_config || {}) as Record<string, unknown>,
+              is_active: false,
+              steps,
+            })
+            setBuilderKey((k) => k + 1)
+          }}
+        />
+      </div>
       <AutomationBuilder key={builderKey} initial={aiInitial ?? initial} />
     </div>
   )

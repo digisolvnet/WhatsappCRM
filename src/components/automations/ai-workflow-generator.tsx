@@ -30,24 +30,26 @@ export function AiWorkflowGenerator({ target, onGenerated }: AiWorkflowGenerator
       });
       const data = await res.json();
       if (res.ok && data.template) {
-        // Persist the generated template to the database so it appears in the list immediately
-        const saveEndpoint = target === "flow" ? "/api/flows" : "/api/automations";
-        const saveRes = await fetch(saveEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(data.template),
-        });
-        if (saveRes.ok) {
+        if (onGenerated) {
           setGenerated(data.template);
-          toast.success(`AI ${target === "flow" ? "Flow" : "Automation"} created & saved!`);
-          if (onGenerated) {
-            onGenerated(data.template);
-          } else {
-            window.location.reload();
-          }
+          toast.success(`AI ${target === "flow" ? "Flow" : "Automation"} loaded into builder!`);
+          onGenerated(data.template);
         } else {
-          setGenerated(data.template);
-          toast.success(`AI ${target === "flow" ? "Flow" : "Automation"} template generated!`);
+          // Persist the generated template to the database so it appears in the list immediately
+          const saveEndpoint = target === "flow" ? "/api/flows" : "/api/automations";
+          const saveRes = await fetch(saveEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data.template),
+          });
+          if (saveRes.ok) {
+            setGenerated(data.template);
+            toast.success(`AI ${target === "flow" ? "Flow" : "Automation"} created & saved!`);
+            window.location.reload();
+          } else {
+            setGenerated(data.template);
+            toast.success(`AI ${target === "flow" ? "Flow" : "Automation"} template generated!`);
+          }
         }
       } else {
         toast.error(data.error || "Failed to generate template");
