@@ -1271,6 +1271,70 @@ export default function AdminCrmPage() {
               </button>
             </div>
           </div>
+
+          {/* Growth, CTWA Ads & E-Commerce Integrations Config */}
+          <div className="rounded-xl border border-border bg-card p-6 space-y-5">
+            <div className="flex items-center justify-between border-b border-border pb-4">
+              <div>
+                <h2 className="text-base font-semibold text-foreground flex items-center gap-2">
+                  <Zap className="h-4 w-4 text-emerald-400" />
+                  Growth, CTWA Ads &amp; E-Commerce Integrations
+                </h2>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Configure Click-to-WhatsApp Ads attribution, Broadcast Retargeting, and Shopify/WooCommerce webhooks.
+                </p>
+              </div>
+              <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-400">
+                Active
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div>
+                <label className="block text-muted-foreground mb-1 font-medium">
+                  Shopify / WooCommerce Webhook Endpoint
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    readOnly
+                    value={typeof window !== "undefined" ? `${window.location.origin}/api/integrations/ecommerce` : "/api/integrations/ecommerce"}
+                    className="w-full rounded-lg border border-border bg-muted/40 px-3 py-2 text-muted-foreground font-mono text-[11px]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (typeof window !== "undefined") {
+                        navigator.clipboard.writeText(`${window.location.origin}/api/integrations/ecommerce`);
+                        toast.success("E-commerce Webhook URL copied!");
+                      }
+                    }}
+                    className="rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs font-semibold text-foreground hover:bg-muted transition-colors shrink-0"
+                  >
+                    Copy
+                  </button>
+                </div>
+                <span className="text-[11px] text-muted-foreground mt-1 block">
+                  Supports: checkout_abandoned, order_created, cod_verification
+                </span>
+              </div>
+
+              <div>
+                <label className="block text-muted-foreground mb-1 font-medium">
+                  Click-to-WhatsApp Ads (CTWA) Attribution API
+                </label>
+                <input
+                  type="text"
+                  readOnly
+                  value={typeof window !== "undefined" ? `${window.location.origin}/api/analytics/ctwa` : "/api/analytics/ctwa"}
+                  className="w-full rounded-lg border border-border bg-muted/40 px-3 py-2 text-muted-foreground font-mono text-[11px]"
+                />
+                <span className="text-[11px] text-muted-foreground mt-1 block">
+                  Automatically tracks Meta Ad IDs &amp; lead attribution
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
       )}
 

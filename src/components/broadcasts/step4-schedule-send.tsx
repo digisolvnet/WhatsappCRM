@@ -50,6 +50,8 @@ export function Step4ScheduleSend({
   const [showConfirm, setShowConfirm] = useState(false);
   const [estimatedReach, setEstimatedReach] = useState<number>(0);
   const [loadingReach, setLoadingReach] = useState(true);
+  const [scheduleMode, setScheduleMode] = useState<'now' | 'later'>('now');
+  const [scheduledAt, setScheduledAt] = useState('');
 
   useEffect(() => {
     async function calculateReach() {
@@ -142,6 +144,45 @@ export function Step4ScheduleSend({
             <p className="text-foreground">{template.language ?? 'en_US'}</p>
           </div>
         </div>
+      </div>
+
+      {/* Schedule Mode */}
+      <div className="rounded-xl border border-border bg-card/50 p-4 space-y-3">
+        <p className="text-sm font-medium text-foreground">Delivery Schedule</p>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => setScheduleMode('now')}
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors ${
+              scheduleMode === 'now'
+                ? 'border-emerald-500 bg-emerald-500/15 text-emerald-400'
+                : 'border-border bg-muted/40 text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            Send Immediately
+          </button>
+          <button
+            type="button"
+            onClick={() => setScheduleMode('later')}
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors ${
+              scheduleMode === 'later'
+                ? 'border-emerald-500 bg-emerald-500/15 text-emerald-400'
+                : 'border-border bg-muted/40 text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            Schedule for Later
+          </button>
+        </div>
+        {scheduleMode === 'later' && (
+          <div className="pt-1">
+            <Input
+              type="datetime-local"
+              value={scheduledAt}
+              onChange={(e) => setScheduledAt(e.target.value)}
+              className="max-w-xs text-xs"
+            />
+          </div>
+        )}
       </div>
 
       {/* Processing overlay */}
