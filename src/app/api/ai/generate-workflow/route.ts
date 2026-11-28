@@ -37,7 +37,7 @@ export async function POST(request: Request) {
     const trigger_type = lower.includes("first") || lower.includes("new lead") || lower.includes("greet")
       ? "first_inbound_message"
       : isPricing || isOrder || isSupport
-      ? "keyword_received"
+      ? "keyword_match"
       : "new_message_received";
 
     const replyMessage = isOrder
@@ -77,7 +77,7 @@ export async function POST(request: Request) {
         name: `AI: ${prompt.slice(0, 45)}${prompt.length > 45 ? "..." : ""}`,
         description: `Auto-generated for use case: "${prompt}"`,
         trigger_type,
-        trigger_config: trigger_type === "keyword_received" ? { keywords: isPricing ? ["price", "pricing", "plan"] : isOrder ? ["order", "cart"] : ["help", "support"] } : {},
+        trigger_config: trigger_type === "keyword_match" ? { keywords: isPricing ? ["price", "pricing", "plan"] : isOrder ? ["order", "cart"] : ["help", "support"] } : {},
         steps: [
           {
             id: "step_1",
