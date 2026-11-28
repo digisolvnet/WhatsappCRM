@@ -687,7 +687,7 @@ export default function AdminCrmPage() {
               <DollarSign className="h-4 w-4 text-emerald-400" />
             </div>
             <div className="text-2xl font-bold text-foreground">
-              ${stats.mrr.toLocaleString()}
+              ₹{stats.mrr.toLocaleString("en-IN")}
             </div>
             <p className="text-[11px] text-muted-foreground mt-1">From active monthly plans</p>
           </div>
@@ -871,7 +871,7 @@ export default function AdminCrmPage() {
                           <td className="px-4 py-3.5">
                             <div className="font-medium text-foreground">{sub.plan_name}</div>
                             <div className="text-muted-foreground text-[11px]">
-                              ${sub.monthly_price}/month
+                              ₹{sub.monthly_price}/month
                             </div>
                           </td>
 
@@ -1418,7 +1418,7 @@ export default function AdminCrmPage() {
               <div className="rounded-lg bg-muted/40 p-3 border border-border space-y-1">
                 <div className="font-semibold text-foreground">{remindingSub.name}</div>
                 <div className="text-muted-foreground">Recipient WhatsApp: <span className="text-emerald-400 font-mono">{remindingSub.billing_phone || "Not set"}</span></div>
-                <div className="text-muted-foreground">Plan Fee: <span className="font-semibold text-foreground">${remindingSub.monthly_price}/mo</span></div>
+                <div className="text-muted-foreground">Plan Fee: <span className="font-semibold text-foreground">₹{remindingSub.monthly_price}/mo</span></div>
               </div>
 
               <div>
@@ -1434,7 +1434,7 @@ export default function AdminCrmPage() {
                         /{{due_date}}/g,
                         new Date(remindingSub.current_period_ends_at).toLocaleDateString()
                       )
-                      .replace(/{{amount}}/g, `$${remindingSub.monthly_price}`)
+                      .replace(/{{amount}}/g, `₹${remindingSub.monthly_price}`)
                       .replace(/{{payment_link}}/g, remindingSub.payment_link || settings?.default_payment_link || "https://example.com/pay")
                   }
                   onChange={(e) => setReminderCustomMsg(e.target.value)}

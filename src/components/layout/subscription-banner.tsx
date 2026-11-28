@@ -83,8 +83,8 @@ export function SubscriptionBanner() {
             </span>{" "}
             <span>
               {isPastDue
-                ? `Your CRM plan expired on ${subData.dueDate}. Please complete the monthly renewal fee of $${subData.amount} to avoid interruption.`
-                : `Your monthly renewal of $${subData.amount} is due on ${subData.dueDate}.`}
+                ? `Your CRM plan expired on ${subData.dueDate}. Please complete the monthly renewal fee of ₹${subData.amount} to avoid interruption.`
+                : `Your monthly renewal of ₹${subData.amount} is due on ${subData.dueDate}.`}
             </span>
           </div>
         </div>
