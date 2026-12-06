@@ -5,7 +5,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { AlertCircle, Clock, ExternalLink, MessageCircle } from "lucide-react";
 
 export function SubscriptionBanner() {
-  const { account, isSuperAdmin } = useAuth();
+  const { account, isSuperAdmin, isOwner } = useAuth();
   const [dismissed, setDismissed] = useState(false);
   const [subData, setSubData] = useState<{
     status: string;
@@ -53,7 +53,8 @@ export function SubscriptionBanner() {
     }
   }, [account]);
 
-  if (!subData || dismissed) return null;
+  // Super Admin never needs a subscription, and Staff/Agents should never see billing/payment prompts
+  if (isSuperAdmin || !isOwner || !subData || dismissed) return null;
 
   const isPastDue = subData.status === "past_due" || subData.status === "suspended" || subData.daysLeft < 0;
   const isExpiringSoon = subData.status === "active" && subData.daysLeft <= 5 && subData.daysLeft >= 0;
