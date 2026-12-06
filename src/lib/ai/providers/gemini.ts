@@ -47,9 +47,9 @@ export async function generateGemini(args: GenerateArgs): Promise<GenerateResult
   const usage = data?.usageMetadata
   return {
     text,
-    inputTokens: usage?.promptTokenCount ?? 0,
-    outputTokens: usage?.candidatesTokenCount ?? 0,
-    model,
-    provider: 'gemini',
+    usage: {
+      inputTokens: usage?.promptTokenCount ?? 0,
+      outputTokens: usage?.candidatesTokenCount ?? 0,
+    },
   }
 }
