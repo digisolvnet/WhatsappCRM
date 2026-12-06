@@ -25,12 +25,24 @@ export async function generateGemini(args: GenerateArgs): Promise<GenerateResult
     }
   }
 
-  const res = await fetch(url, {
+  let res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(10000),
   })
+
+  if (res.status === 503 || res.status === 404) {
+    const fallbackUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
+      args.apiKey
+    )}`
+    res = await fetch(fallbackUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(10000),
+    })
+  }
 
   if (!res.ok) {
     const errBody = await res.json().catch(() => ({}))
