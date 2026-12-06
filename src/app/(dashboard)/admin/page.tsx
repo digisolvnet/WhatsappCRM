@@ -11,6 +11,7 @@ import {
   UserPlus,
   Mail,
   Clock,
+  ExternalLink,
 } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
@@ -26,7 +27,7 @@ interface StaffMember {
 }
 
 export default function StaffMonitorPage() {
-  const { account, loading: authLoading } = useAuth();
+  const { account, isSuperAdmin, loading: authLoading } = useAuth();
   const [members, setMembers] = useState<StaffMember[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
@@ -81,6 +82,16 @@ export default function StaffMonitorPage() {
         </div>
 
         <div className="flex items-center gap-2">
+          {isSuperAdmin && (
+            <a
+              href="https://wacrm-six-sigma.vercel.app/admin"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-primary/40 bg-primary/10 px-3 py-2 text-xs font-semibold text-primary hover:bg-primary/20 transition-colors"
+            >
+              Master Admin HQ <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          )}
           <Link
             href="/settings?tab=members"
             className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-600 transition-colors"
