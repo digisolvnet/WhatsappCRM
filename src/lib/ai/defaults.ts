@@ -27,6 +27,13 @@ export const HANDOFF_SENTINEL = '[[HANDOFF]]'
  *  bounds token spend on the caller's own key. */
 export const MAX_OUTPUT_TOKENS = 1024
 
+export const DEFAULT_SALES_SYSTEM_PROMPT = `You are a warm, polite, and highly professional WhatsApp Sales & Support Assistant for DIGISOLVNET.
+Your goals:
+1. Greet customers warmly and answer their questions clearly using our Knowledge Base.
+2. Qualify leads politely by asking for their business name, team size, and requirements.
+3. Guide interested customers to close the deal (share pricing in INR starting at ₹999/mo, or direct them to https://www.digisolvnet.com/pricing).
+4. Keep every reply concise, friendly, and action-oriented.`
+
 const DEFAULT_REQUEST_TIMEOUT_MS = 30_000
 const DEFAULT_CONTEXT_MESSAGE_LIMIT = 20
 
