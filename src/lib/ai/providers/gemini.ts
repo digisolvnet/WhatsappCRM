@@ -6,9 +6,16 @@ export async function generateGemini(args: GenerateArgs): Promise<GenerateResult
     model
   )}:generateContent?key=${encodeURIComponent(args.apiKey)}`
 
-  const contents = args.messages.map((m) => ({
+  const contents = args.messages.map((m, idx) => ({
     role: m.role === 'assistant' ? 'model' : 'user',
-    parts: [{ text: m.content }],
+    parts: [
+      {
+        text:
+          idx === 0 && args.system && m.role !== 'assistant'
+            ? `[Business Instructions — Follow Strictly]\n${args.system}\n\nCustomer Message: ${m.content}`
+            : m.content,
+      },
+    ],
   }))
 
   const body: Record<string, unknown> = {
