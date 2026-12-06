@@ -13,7 +13,11 @@ import {
   CheckCircle2,
   AlertTriangle,
   Sparkles,
+  Share2,
+  RefreshCw,
 } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
+import { toast } from "sonner";
 
 interface Product {
   id: string;
@@ -34,6 +38,8 @@ interface Product {
 }
 
 export default function CataloguePage() {
+  const { accountId } = useAuth();
+  const [syncingMeta, setSyncingMeta] = useState(false);
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -169,7 +175,41 @@ export default function CataloguePage() {
             Manage your tenant-isolated products, service bookings, variants, and stock rules.
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={async () => {
+              setSyncingMeta(true);
+              try {
+                const res = await fetch("/api/catalogue/sync-meta", { method: "POST" });
+                const data = await res.json();
+                if (res.ok) toast.success(data.message || "Synced with WhatsApp Catalog!");
+                else toast.error(data.error || "Sync failed");
+              } catch {
+                toast.error("Network error while syncing");
+              } finally {
+                setSyncingMeta(false);
+              }
+            }}
+            disabled={syncingMeta}
+            className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm font-medium text-emerald-400 hover:bg-emerald-500/20 disabled:opacity-50"
+          >
+            <RefreshCw className={`h-4 w-4 ${syncingMeta ? "animate-spin" : ""}`} />
+            Sync WhatsApp Catalog
+          </button>
+          {accountId && (
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(
+                `Browse our WhatsApp Catalogue & order directly: ${typeof window !== "undefined" ? window.location.origin : ""}/c/${accountId}`
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground hover:bg-muted"
+            >
+              <Share2 className="h-4 w-4 text-emerald-500" />
+              Share Storefront
+            </a>
+          )}
           <a
             href="/api/catalogue/products/csv"
             className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground hover:bg-muted"
