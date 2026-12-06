@@ -69,9 +69,14 @@ export function VoiceAgentWidget() {
       }
     };
 
-    recognition.onerror = () => {
+    recognition.onerror = (event: any) => {
       setIsListening(false);
-      setStatus("Idle — Microphone stopped");
+      const errMsg =
+        event?.error === "not-allowed"
+          ? "Microphone permission denied. Please allow mic access in your browser."
+          : `Voice error: ${event?.error || "Microphone unavailable"}`;
+      setStatus(errMsg);
+      toast.error(errMsg);
     };
 
     recognition.onend = () => {
