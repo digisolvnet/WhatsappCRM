@@ -6,6 +6,7 @@ import { Bot, Sparkles, Settings2, BarChart3 } from 'lucide-react';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { AiPlayground } from '@/components/agents/ai-playground';
 import { AiUsageCard } from '@/components/agents/ai-usage';
+import { VoiceAgentWidget } from '@/components/agents/voice-agent-widget';
 import { AiConfig } from '@/components/settings/ai-config';
 import { useAuth } from '@/hooks/use-auth';
 import { canEditSettings } from '@/lib/auth/roles';
@@ -49,6 +50,10 @@ export default function AgentsPage() {
       <p className="mt-1 text-sm text-muted-foreground">
         {t('description')}
       </p>
+
+      <div className="mt-4">
+        <VoiceAgentWidget />
+      </div>
 
       {decided && (
         <Tabs
