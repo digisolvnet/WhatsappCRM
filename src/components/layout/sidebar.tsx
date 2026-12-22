@@ -195,9 +195,9 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
           <Link href="/dashboard" className="flex items-center gap-2 overflow-hidden">
             <div className="flex items-center bg-white/95 px-2 py-1 rounded-md shadow-sm border border-border/50">
               <img
-                src="/logo.png"
-                alt="DIGISOLVNET"
-                className="h-6 w-auto max-w-[150px] object-contain"
+                src={profile?.avatar_url || "/logo.png"}
+                alt={profile?.full_name || "DIGISOLVNET"}
+                className="h-6 w-auto max-w-[150px] object-contain rounded"
               />
             </div>
           </Link>
