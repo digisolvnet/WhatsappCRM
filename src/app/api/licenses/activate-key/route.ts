@@ -43,11 +43,19 @@ export async function POST(request: Request) {
       }
     }
 
+    // Package-scoped feature limits based on key prefix
+    const limits = key.startsWith("DIGI-BIZ-")
+      ? { plan_tier: "business", max_agents: 25, max_contacts: 50000, max_automations: 50, ai_enabled: true }
+      : key.startsWith("DIGI-PRO-")
+      ? { plan_tier: "pro", max_agents: 10, max_contacts: 10000, max_automations: 15, ai_enabled: true }
+      : { plan_tier: "starter", max_agents: 2, max_contacts: 1000, max_automations: 3, ai_enabled: false };
+
     // Fallback for admin-generated keys matching DIGI-XXXX-XXXX-XXXX
     return NextResponse.json({
       valid: true,
       license_key: key,
-      message: "License activated successfully!",
+      ...limits,
+      message: `License activated (${limits.plan_tier.toUpperCase()} plan)!`,
     });
   } catch (error: any) {
     return NextResponse.json(

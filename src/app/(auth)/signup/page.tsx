@@ -38,6 +38,7 @@ function SignupPageInner() {
   const t = useTranslations("SignupPage");
 
   const [fullName, setFullName] = useState("");
+  const [licenseKey, setLicenseKey] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -162,6 +163,28 @@ function SignupPageInner() {
             {error && (
               <div className="rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400">
                 {error}
+              </div>
+            )}
+
+            {!inviteToken && (
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="licenseKey" className="text-muted-foreground">
+                    Subscription License Key
+                  </Label>
+                  <Link href="/pricing" className="text-xs text-primary hover:underline">
+                    Buy Package →
+                  </Link>
+                </div>
+                <Input
+                  id="licenseKey"
+                  type="text"
+                  placeholder="DIGI-XXXX-XXXX-XXXX"
+                  value={licenseKey}
+                  onChange={(e) => setLicenseKey(e.target.value.toUpperCase())}
+                  required
+                  className="font-mono border-border bg-muted text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-primary/20"
+                />
               </div>
             )}
 
