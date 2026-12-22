@@ -210,6 +210,36 @@ export default function MasterAdminPage() {
                   <td className="px-4 py-3.5">
                     <div className="font-medium text-foreground">{sub.plan_name}</div>
                     <div className="text-[11px] text-muted-foreground">₹{sub.monthly_price}/mo</div>
+                    <div className="mt-1 flex items-center gap-1.5">
+                      <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-emerald-400">
+                        {`DIGI-${
+                          sub.plan_name.toLowerCase().includes("biz") || sub.plan_name.toLowerCase().includes("business")
+                            ? "BIZ"
+                            : sub.plan_name.toLowerCase().includes("starter")
+                            ? "STR"
+                            : "PRO"
+                        }-${sub.id.slice(0, 4).toUpperCase()}-${sub.id.slice(4, 8).toUpperCase()}`}
+                      </code>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const prefix =
+                            sub.plan_name.toLowerCase().includes("biz") || sub.plan_name.toLowerCase().includes("business")
+                              ? "BIZ"
+                              : sub.plan_name.toLowerCase().includes("starter")
+                              ? "STR"
+                              : "PRO";
+                          const k = `DIGI-${prefix}-${sub.id.slice(0, 4).toUpperCase()}-${sub.id.slice(4, 8).toUpperCase()}`;
+                          if (typeof navigator !== "undefined" && navigator.clipboard) {
+                            navigator.clipboard.writeText(k);
+                          }
+                          toast.success(`Copied ${sub.name} key: ${k}`);
+                        }}
+                        className="text-[10px] text-primary hover:underline font-semibold"
+                      >
+                        Copy
+                      </button>
+                    </div>
                   </td>
                   <td className="px-4 py-3.5">
                     <span className="rounded-full border border-border bg-muted px-2.5 py-0.5 text-[10px] font-semibold uppercase">
