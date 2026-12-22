@@ -39,17 +39,32 @@ export default function MasterAdminPage() {
   const [subscribers, setSubscribers] = useState<Subscriber[]>([]);
   const [stats, setStats] = useState<Stats | null>(null);
   const [loading, setLoading] = useState(true);
+  const [rzpKeyId, setRzpKeyId] = useState("");
+  const [rzpSecret, setRzpSecret] = useState("");
+  const [rzpWebhook, setRzpWebhook] = useState("");
+  const [savingRzp, setSavingRzp] = useState(false);
 
   const loadData = async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/admin/subscribers");
+      const [res, sRes] = await Promise.all([
+        fetch("/api/admin/subscribers"),
+        fetch("/api/admin/settings"),
+      ]);
       const data = await res.json();
       if (res.ok) {
         setSubscribers(data.subscribers || []);
         setStats(data.stats || null);
       } else {
         toast.error(data.error || "Failed to load subscribers");
+      }
+      if (sRes.ok) {
+        const sData = await sRes.json();
+        if (sData.settings) {
+          setRzpKeyId(sData.settings.razorpay_key_id || "");
+          setRzpSecret(sData.settings.razorpay_key_secret || "");
+          setRzpWebhook(sData.settings.razorpay_webhook_secret || "");
+        }
       }
     } catch (err: any) {
       toast.error(err.message || "Network error");
@@ -271,6 +286,78 @@ export default function MasterAdminPage() {
               ))}
             </tbody>
           </table>
+        </div>
+      </div>
+
+      {/* Razorpay Payment Gateway Setup */}
+      <div className="rounded-xl border border-border bg-card p-6 space-y-4">
+        <div>
+          <h2 className="text-base font-bold text-foreground">Razorpay Payment Gateway Configuration</h2>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Enter your Razorpay API keys to accept live UPI, Card &amp; NetBanking payments on /pricing.
+          </p>
+        </div>
+        <div className="grid sm:grid-cols-3 gap-4 text-xs">
+          <div>
+            <label className="block text-muted-foreground mb-1 font-medium">Razorpay Key ID</label>
+            <input
+              type="text"
+              value={rzpKeyId}
+              onChange={(e) => setRzpKeyId(e.target.value)}
+              placeholder="rzp_live_..."
+              className="w-full rounded-lg border border-border bg-background px-3 py-2 font-mono text-foreground"
+            />
+          </div>
+          <div>
+            <label className="block text-muted-foreground mb-1 font-medium">Razorpay Key Secret</label>
+            <input
+              type="password"
+              value={rzpSecret}
+              onChange={(e) => setRzpSecret(e.target.value)}
+              placeholder="••••••••"
+              className="w-full rounded-lg border border-border bg-background px-3 py-2 font-mono text-foreground"
+            />
+          </div>
+          <div>
+            <label className="block text-muted-foreground mb-1 font-medium">Webhook Secret</label>
+            <input
+              type="password"
+              value={rzpWebhook}
+              onChange={(e) => setRzpWebhook(e.target.value)}
+              placeholder="whsec_..."
+              className="w-full rounded-lg border border-border bg-background px-3 py-2 font-mono text-foreground"
+            />
+          </div>
+        </div>
+        <div className="flex justify-end">
+          <button
+            type="button"
+            disabled={savingRzp}
+            onClick={async () => {
+              setSavingRzp(true);
+              try {
+                const res = await fetch("/api/admin/settings", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    razorpay_enabled: true,
+                    razorpay_key_id: rzpKeyId,
+                    razorpay_key_secret: rzpSecret,
+                    razorpay_webhook_secret: rzpWebhook,
+                  }),
+                });
+                if (res.ok) toast.success("Razorpay settings saved!");
+                else toast.error("Failed to save Razorpay settings");
+              } catch {
+                toast.error("Network error");
+              } finally {
+                setSavingRzp(false);
+              }
+            }}
+            className="rounded-lg bg-emerald-500 px-5 py-2 text-xs font-semibold text-white hover:bg-emerald-600 disabled:opacity-50"
+          >
+            {savingRzp ? "Saving..." : "Save Razorpay Settings"}
+          </button>
         </div>
       </div>
     </div>
