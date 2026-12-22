@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DIGISOLVNET WaCRM — Setup &amp; License Activation</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #020617;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .card {
+      width: 420px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 20px; margin: 0 0 8px; }
+    p { font-size: 13px; color: #94a3b8; margin: 0 0 20px; line-height: 1.5; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; color: #cbd5e1; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #020617;
+      color: #fff;
+      font-family: monospace;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background: #10b981;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:hover { background: #059669; }
+    .err { color: #f87171; font-size: 12px; margin-top: 10px; min-height: 16px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">DIGISOLVNET WaCRM • Setup Wizard</span>
+    <h1>Activate Your Subscription</h1>
+    <p>Enter the License Key provided by your DIGISOLVNET Administrator to unlock and launch your WhatsApp CRM.</p>
+    <label for="key">Subscription License Key</label>
+    <input id="key" type="text" placeholder="DIGI-XXXX-XXXX-XXXX" />
+    <button id="btn" onclick="activate()">Activate &amp; Launch CRM</button>
+    <div id="err" class="err"></div>
+  </div>
+  <script>
+    const { ipcRenderer } = require("electron");
+    async function activate() {
+      const key = document.getElementById("key").value.trim();
+      const errEl = document.getElementById("err");
+      const btn = document.getElementById("btn");
+      errEl.textContent = "";
+      btn.disabled = true;
+      btn.textContent = "Verifying...";
+      try {
+        const res = await fetch("https://www.digisolvnet.com/api/licenses/activate-key", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ license_key: key })
+        });
+        const data = await res.json();
+        if (res.ok && data.valid) {
+          ipcRenderer.send("license-activated", { license_key: data.license_key });
+        } else {
+          errEl.textContent = data.error || "Invalid license key.";
+          btn.disabled = false;
+          btn.textContent = "Activate & Launch CRM";
+        }
+      } catch (e) {
+        errEl.textContent = "Network error. Please check your internet connection.";
+        btn.disabled = false;
+        btn.textContent = "Activate & Launch CRM";
+      }
+    }
+  </script>
+</body>
+</html>

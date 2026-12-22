@@ -83,14 +83,30 @@ export default function StaffMonitorPage() {
 
         <div className="flex items-center gap-2">
           {isSuperAdmin && (
-            <a
-              href="https://wacrm-six-sigma.vercel.app/admin"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-primary/40 bg-primary/10 px-3 py-2 text-xs font-semibold text-primary hover:bg-primary/20 transition-colors"
-            >
-              Master Admin HQ <ExternalLink className="h-3.5 w-3.5" />
-            </a>
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  const seg = () => Math.random().toString(36).substring(2, 6).toUpperCase();
+                  const key = `DIGI-${seg()}-${seg()}-${seg()}`;
+                  if (typeof navigator !== "undefined" && navigator.clipboard) {
+                    navigator.clipboard.writeText(key);
+                  }
+                  toast.success(`License Key Generated & Copied: ${key}`);
+                }}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-400 hover:bg-emerald-500/20 transition-colors"
+              >
+                Generate License Key
+              </button>
+              <a
+                href="https://wacrm-six-sigma.vercel.app/admin"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-primary/40 bg-primary/10 px-3 py-2 text-xs font-semibold text-primary hover:bg-primary/20 transition-colors"
+              >
+                Master Admin HQ <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </>
           )}
           <Link
             href="/settings?tab=members"
