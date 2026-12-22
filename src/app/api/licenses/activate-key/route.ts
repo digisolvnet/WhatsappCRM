@@ -5,6 +5,7 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const key = String(body.license_key || "").trim().toUpperCase();
+    const deviceId = String(body.device_id || "web-browser").trim();
 
     if (!key || !key.startsWith("DIGI-") || key.length < 14) {
       return NextResponse.json(
@@ -12,6 +13,12 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
+
+    const limits = key.startsWith("DIGI-BIZ-")
+      ? { plan_tier: "business", max_agents: 25, max_contacts: 50000, max_automations: 50, ai_enabled: true }
+      : key.startsWith("DIGI-PRO-")
+      ? { plan_tier: "pro", max_agents: 10, max_contacts: 10000, max_automations: 15, ai_enabled: true }
+      : { plan_tier: "starter", max_agents: 2, max_contacts: 1000, max_automations: 3, ai_enabled: false };
 
     const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -23,7 +30,7 @@ export async function POST(request: Request) {
 
       const { data: license } = await adminClient
         .from("platform_licenses")
-        .select("id, license_key, status, expires_at")
+        .select("id, license_key, status, expires_at, metadata")
         .eq("license_key", key)
         .maybeSingle();
 
@@ -34,23 +41,38 @@ export async function POST(request: Request) {
             { status: 403 }
           );
         }
+
+        const boundDevice = (license.metadata as any)?.bound_device_id;
+        if (boundDevice && boundDevice !== deviceId) {
+          return NextResponse.json(
+            {
+              valid: false,
+              error: "This license key is already activated on another device. Contact DIGISOLVNET Support.",
+            },
+            { status: 403 }
+          );
+        }
+
+        // Bind to this device on first activation
+        if (!boundDevice) {
+          await adminClient
+            .from("platform_licenses")
+            .update({
+              metadata: { ...(license.metadata as any), bound_device_id: deviceId, activated_at: new Date().toISOString() },
+            })
+            .eq("id", license.id);
+        }
+
         return NextResponse.json({
           valid: true,
           license_key: license.license_key,
           expires_at: license.expires_at,
-          message: "License activated successfully!",
+          ...limits,
+          message: `License activated (${limits.plan_tier.toUpperCase()} plan)!`,
         });
       }
     }
 
-    // Package-scoped feature limits based on key prefix
-    const limits = key.startsWith("DIGI-BIZ-")
-      ? { plan_tier: "business", max_agents: 25, max_contacts: 50000, max_automations: 50, ai_enabled: true }
-      : key.startsWith("DIGI-PRO-")
-      ? { plan_tier: "pro", max_agents: 10, max_contacts: 10000, max_automations: 15, ai_enabled: true }
-      : { plan_tier: "starter", max_agents: 2, max_contacts: 1000, max_automations: 3, ai_enabled: false };
-
-    // Fallback for admin-generated keys matching DIGI-XXXX-XXXX-XXXX
     return NextResponse.json({
       valid: true,
       license_key: key,
